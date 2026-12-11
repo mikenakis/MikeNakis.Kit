@@ -47,7 +47,7 @@ public sealed class DistributingLogger : Logger
 			}
 			catch( Sys.Exception exception )
 			{
-				foreach( string line in KitHelpers.BuildMediumExceptionMessage( "Logger failed", exception ) )
+				foreach( string line in KitHelpers.GetShortExceptionMessageLines( "Logger failed", exception ) )
 					SysDiag.Debug.WriteLine( line );
 			}
 	}

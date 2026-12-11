@@ -9,15 +9,15 @@ using MikeNakis.Kit.Logging;
 using static MikeNakis.Kit.GlobalStatics;
 using LegacyCollections = System.Collections;
 using Math = System.Math;
+using MemoryExtensions = System.MemoryExtensions;
 using Sys = System;
 using SysCompiler = System.Runtime.CompilerServices;
 using SysDiag = System.Diagnostics;
+using SysGlob = System.Globalization;
+using SysInterop = System.Runtime.InteropServices;
 using SysReflect = System.Reflection;
 using SysText = System.Text;
 using SysThread = System.Threading;
-using SysGlob = System.Globalization;
-using MemoryExtensions = System.MemoryExtensions;
-using SysInterop = System.Runtime.InteropServices;
 
 public static class KitHelpers
 {
@@ -530,7 +530,9 @@ public static class KitHelpers
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	// Exception
 
-	public static string BuildShortExceptionMessage( string prefix, Sys.Exception exception )
+	public static string BuildShortExceptionMessage( string prefix, Sys.Exception exception ) => GetShortExceptionMessageLines( prefix, exception ).MakeString( "; " );
+
+	static string getShortExceptionMessage( string prefix, Sys.Exception exception )
 	{
 		return $"{prefix}: {exception.GetType().FullName}: {fixMessage( exception.Message )}{hResultMessage( exception )}";
 
@@ -543,12 +545,12 @@ public static class KitHelpers
 		}
 	}
 
-	public static IEnumerable<string> BuildMediumExceptionMessage( string prefix, Sys.Exception exception )
+	public static IEnumerable<string> GetShortExceptionMessageLines( string prefix, Sys.Exception exception )
 	{
 		MutableList<string> mutableLines = new();
 		while( true )
 		{
-			string message = BuildShortExceptionMessage( prefix, exception );
+			string message = getShortExceptionMessage( prefix, exception );
 			mutableLines.Add( message );
 			if( exception.InnerException != null )
 			{
@@ -573,7 +575,7 @@ public static class KitHelpers
 		{
 			for( ; true; exception = exception.InnerException )
 			{
-				lines.Add( BuildShortExceptionMessage( prefix, exception ) );
+				lines.Add( getShortExceptionMessage( prefix, exception ) );
 				SysDiag.StackFrame[] stackFrames = new SysDiag.StackTrace( exception, true ).GetFrames();
 				lines.AddRange( stackFrames.Select( stackFrame => stringFromStackFrame( stackFrame, sourceFileNameFixer ) ) );
 				if( exception is Sys.AggregateException aggregateException )
@@ -643,8 +645,7 @@ public static class KitHelpers
 		}
 		catch( Sys.Exception exception )
 		{
-			IEnumerable<string> lines = BuildMediumExceptionMessage( $"{operationName} failed with ", exception );
-			string message = lines.MakeString( "; " );
+			string message = GetShortExceptionMessageLines( $"{operationName} failed with ", exception ).MakeString( "; " );
 			Log.MessageWithGivenLevel( logLevel, message );
 			return default!;
 		}

@@ -99,7 +99,7 @@ public class TextFileLogger : Logger
 			}
 			catch( SysIo.IOException exception )
 			{
-				string message = KitHelpers.BuildMediumExceptionMessage( "Log file creation failed with ", exception ).MakeString( "; " );
+				string message = KitHelpers.GetShortExceptionMessageLines( "Log file creation failed with ", exception ).MakeString( "; " );
 				Log.Warn( message );
 				if( attempt > 10 )
 					throw Failure();
