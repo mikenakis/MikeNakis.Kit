@@ -26,7 +26,7 @@ public class TextWriterLogger : Logger
 			{
 				while( parts[i].Length > longestFirstPartLength )
 					SysThread.Interlocked.Increment( ref longestFirstPartLength );
-				stringBuilder.Append( new string( ' ', longestFirstPartLength - parts[i].Length ) );
+				stringBuilder.Append( ' ', longestFirstPartLength - parts[i].Length );
 			}
 		}
 		stringBuilder.Append( "\n" );
