@@ -6,6 +6,8 @@
 
 [![Build](https://github.com/mikenakis/MikeNakis.Kit/actions/workflows/continuous-integration.yml/badge.svg)](https://github.com/mikenakis/MikeNakis.Kit/actions/workflows/continuous-integration.yml)
 
+Designation: not claude-first. (Claude never commits or pushes without asking first.)
+
 ## License
 
 **All rights reserved.**
